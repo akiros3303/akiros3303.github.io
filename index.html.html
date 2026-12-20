@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Im_kar.com | Personal Website</title>
+
+<style>
+:root {
+    --bg: #080b0a;
+    --card: #101614;
+    --green: #00ff88;
+    --text: #e9f5ef;
+    --muted: #91a39a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* PASSWORD SCREEN */
+
+#lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lock-box {
+    background: var(--card);
+    border: 1px solid #1e4534;
+    border-radius: 18px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 35px #00ff8815;
+}
+
+.lock-box h1 {
+    color: var(--green);
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.lock-box p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.lock-box input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #28553e;
+    background: #080b0a;
+    color: white;
+    outline: none;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.lock-box button {
+    width: 100%;
+    padding: 13px;
+    background: var(--green);
+    color: #001a0d;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#lock-message {
+    margin-top: 12px;
+    min-height: 24px;
+    color: #ff7777;
+}
+
+/* MAIN WEBSITE */
+
+#website {
+    display: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #080b0aeF;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #183426;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+section {
+    padding: 90px 10%;
+    scroll-margin-top: 70px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* LIVE CLOCK + CALENDAR */
+
+.time-widgets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.time-card {
+    background: var(--card);
+    border: 1px solid #1c4530;
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 190px;
+}
+
+.time-label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 3px;
+}
+
+.time-value {
+    color: var(--green);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 22px;
+    background: var(--green);
+    color: #001a0d;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 7px;
+    width: fit-content;
+}
+
+/* GENERAL CONTENT */
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    color: var(--green);
+}
+
+.about-text {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #1c3027;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* INTERACTIVE INTERESTS */
+
+.interest-btn {
+    width: 100%;
+    display: block;
+    text-align: left;
+    font: inherit;
+    color: var(--text);
+    background: var(--card);
+    cursor: pointer;
+}
+
+.interest-btn h3 {
+    font-size: 20px;
+}
+
+.interest-btn .open-label {
+    color: var(--green);
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.interest-panel {
+    display: none;
+    margin-top: 15px;
+    padding: 20px;
+    background: #0d1511;
+    border: 1px solid #1c4530;
+    border-radius: 12px;
+    animation: appear 0.3s ease;
+}
+
+.interest-panel.active {
+    display: block;
+}
+
+.interest-panel h3 {
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.mini-card {
+    padding: 12px 0;
+    border-bottom: 1px solid #203128;
+    color: var(--muted);
+}
+
+.mini-card:last-child {
+    border-bottom: none;
+}
+
+.mini-card strong {
+    color: var(--text);
+}
+
+/* QUOTES */
+
+.quote-box {
+    background: var(--card);
+    border-left: 3px solid var(--green);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 700px;
+}
+
+.quote-box p {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.quote-box button {
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #183426;
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cursor {
+    color: var(--green);
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    nav {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .time-card {
+        flex: 1 1 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="lock-screen">
+    <div class="lock-box">
+        <h1>Im_kar.com</h1>
+        <p>Restricted access. Enter the password to continue.</p>
+
+        <p>Hint: In chess, what sound does the horsey make?</p>
+
+        <form id="password-form">
+            <input
+                type="password"
+                id="password-input"
+                placeholder="Enter password..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">UNLOCK WEBSITE</button>
+        </form>
+
+        <div id="lock-message" aria-live="polite"></div>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="website">
+
+<nav>
+    <div class="logo">Im_kar.com</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#interests">Interests</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="tag">WELCOME TO MY WORLD</div>
+
+    <h1>
+        <span id="greeting">Hello</span>,<br>
+        I'm <span>Kar.</span>
+    </h1>
+
+    <p>
+        A young creator exploring Blender, coding and video editing.
+        Still learning, still experimenting, and always building something new.
+    </p>
+
+    <div class="time-widgets">
+        <div class="time-card">
+            <span class="time-label">LOCAL TIME</span>
+            <span class="time-value" id="clock">Loading time...</span>
+        </div>
+
+        <div class="time-card">
+            <span class="time-label">TODAY'S DATE</span>
+            <span class="time-value" id="calendar">Loading date...</span>
+        </div>
+    </div>
+
+    <a href="#about" class="btn">Explore My World →</a>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+    <h2 class="section-title">About <span>Me.</span></h2>
+
+    <p class="about-text">
+        I'm a young creator who loves technology, creativity and learning
+        new things. I enjoy experimenting with 3D design, editing videos,
+        understanding computers and building websites.
+
+        <br><br>
+
+        My journey is just beginning. I don't need to know everything
+        today. I just need to keep learning.
+    </p>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+    <h2 class="section-title">My <span>Skills.</span></h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Blender</h3>
+            <p>3D modelling, rendering and exploring the world of animation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Learning HTML, CSS and JavaScript to build websites.</p>
+        </div>
+
+        <div class="card">
+            <h3>Video Editing</h3>
+            <p>Beginner version, i know some cuts and keyframing (no proffesional things just self taught).</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+    <h2 class="section-title">My <span>Projects.</span></h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>fire simulation</h3>
+            <p>A fun simulation tutorial by @polyfjord and many his creations.</p>
+        </div>
+
+        <div class="card">
+            <h3>Blender Experiments</h3>
+            <p>My journey into 3D modelling, lighting and rendering.</p>
+        </div>
+
+        <div class="card">
+            <h3>Future Projects</h3>
+            <p>More creative ideas are waiting to become reality.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests" class="reveal">
+    <h2 class="section-title">My <span>Interests.</span></h2>
+
+    <p class="about-text" style="margin-bottom:25px;">
+        Click on a category to explore some of my favourite things.
+    </p>
+
+    <div class="grid">
+
+        <div>
+            <button class="card interest-btn" data-panel="gaming-panel"
+                    aria-expanded="false">
+                <h3>🎮 Gaming</h3>
+                <p>Games I enjoy exploring.</p>
+                <div class="open-label">Click to explore ↓</div>
+            </button>
+
+            <div class="interest-panel" id="gaming-panel">
+                <h3>Favourite Games</h3>
+                <div class="mini-card"><strong>Minecraft</strong></div>
+                <div class="mini-card"><strong>Roblox</strong></div>
+                <div class="mini-card"><strong>God of War</strong></div>
+                <div class="mini-card"><strong>Black Myth: Wukong</strong></div>
+                <div class="mini-card"><strong>Assassin's Creed</strong></div>
+            </div>
+        </div>
+
+        <div>
+            <button class="card interest-btn" data-panel="tech-panel"
+                    aria-expanded="false">
+                <h3>💻 Technology</h3>
+                <p>Things that make me curious.</p>
+                <div class="open-label">Click to explore ↓</div>
+            </button>
+
+            <div class="interest-panel" id="tech-panel">
+                <h3>My Tech Interests</h3>
+                <div class="mini-card"><strong>PC Hardware</strong></div>
+                <div class="mini-card"><strong>Artificial Intelligence</strong></div>
+                <div class="mini-card"><strong>Programming</strong></div>
+                <div class="mini-card"><strong>3D Technology</strong></div>
+            </div>
+        </div>
+
+        <div>
+            <button class="card interest-btn" data-panel="music-panel"
+                    aria-expanded="false">
+                <h3>🎵 Music</h3>
+                <p>Music that stays in my head.</p>
+                <div class="open-label">Click to explore ↓</div>
+            </button>
+
+            <div class="interest-panel" id="music-panel">
+                <h3>Favourite Music</h3>
+                <div class="mini-card"><strong>Hoist the Colours</strong> — Pirates of the Caribbean</div>
+                <div class="mini-card"><strong>They dont care about us</strong> — Michael Jackson</div>
+                <div class="mini-card"><strong>beanie</strong> — chezile</div>
+                <div class="mini-card"><strong>everybody wants to rule the world</strong> — tears for fears</div>
+                <div class="mini-card"><strong>Borderline</strong> — Tame Impala</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MOTIVATION -->
+
+<section class="reveal">
+    <h2 class="section-title">A Little <span>Motivation.</span></h2>
+
+    <div class="quote-box">
+        <p id="quote">"Great things take time."</p>
+        <button id="new-quote">New Quote ↻</button>
+    </div>
+</section>
+
+<footer>
+    <p>© Im_kar.com</p>
+    <p>Built with curiosity, creativity and code.</p>
+</footer>
+
+</div>
+
+<script>
+
+/* PASSWORD CHECK */
+
+const correctPassword = "heehaw";
+
+document.getElementById("password-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const enteredPassword = document.getElementById("password-input").value;
+    const message = document.getElementById("lock-message");
+
+    if (enteredPassword === correctPassword) {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("website").style.display = "block";
+
+        updateClock();
+        updateGreeting();
+    } else {
+        message.textContent = "Incorrect password. Try again!";
+        document.getElementById("password-input").value = "";
+    }
+});
+
+/* LIVE CLOCK + CALENDAR */
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+
+    document.getElementById("calendar").textContent =
+        now.toLocaleDateString(undefined, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+setInterval(updateClock, 1000);
+
+/* TIME-BASED GREETING */
+
+function updateGreeting() {
+    const hour = new Date().getHours();
+    let greeting = "Hello";
+
+    if (hour < 12) {
+        greeting = "Good morning";
+    } else if (hour < 17) {
+        greeting = "Good afternoon";
+    } else {
+        greeting = "Good evening";
+    }
+
+    document.getElementById("greeting").textContent = greeting;
+}
+
+/* INTERACTIVE INTERESTS */
+
+const interestButtons = document.querySelectorAll(".interest-btn");
+
+interestButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const panelId = button.dataset.panel;
+        const panel = document.getElementById(panelId);
+        const wasOpen = panel.classList.contains("active");
+
+        document.querySelectorAll(".interest-panel").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        interestButtons.forEach(item => {
+            item.setAttribute("aria-expanded", "false");
+        });
+
+        if (!wasOpen) {
+            panel.classList.add("active");
+            button.setAttribute("aria-expanded", "true");
+        }
+    });
+});
+
+/* RANDOM QUOTES */
+
+const quotes = [
+    "Be water, my friend. — Bruce Lee",
+    "Great things take time.",
+    "The journey of a thousand miles begins with one step.",
+    "Dream big. Start small. Keep going.",
+    "Never stop learning.",
+    "Your only competition is who you were yesterday.",
+    "Stay curious. Keep creating.",
+    "A little progress every day adds up to big results."
+];
+
+document.getElementById("new-quote").addEventListener("click", () => {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").textContent =
+        '"' + quotes[randomIndex] + '"';
+});
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
